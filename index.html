@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Birthday, Sayangku 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --rose:#c9605a; --blush:#f0c0b8; --cream:#fdf6ef;
+  --parchment:#f5ead8; --gold:#c9a96e; --dark:#3b2a2a;
+  --shadow:rgba(60,30,20,0.25);
+  --spacing-xs:clamp(4px,1.5vw,8px);
+  --spacing-sm:clamp(8px,2vw,12px);
+  --spacing-md:clamp(12px,3vw,20px);
+  --spacing-lg:clamp(16px,4vw,28px);
+  --font-xs:clamp(0.6rem,2vw,0.7rem);
+  --font-sm:clamp(0.7rem,2.2vw,0.85rem);
+  --font-base:clamp(0.85rem,2.5vw,1rem);
+  --font-md:clamp(1rem,3vw,1.2rem);
+  --font-lg:clamp(1.2rem,4vw,1.6rem);
+  --font-xl:clamp(1.5rem,5vw,2.2rem);
+  --font-xxl:clamp(1.8rem,6vw,2.8rem);
+}
+
+html,body{
+  min-height:100vh;
+  min-height:100dvh;
+  background:radial-gradient(ellipse at 60% 40%,#f9dfd8 0%,#e8c9b8 40%,#c9a08a 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-family:'Lato',sans-serif;
+  overflow-x:hidden;
+  overflow-y:auto;
+  padding:var(--spacing-md);
+}
+
+.sparkles{position:fixed;inset:0;pointer-events:none;z-index:0}
+.sparkle{position:absolute;width:min(6px,1.5vw);height:min(6px,1.5vw);border-radius:50%;background:var(--gold);opacity:0;animation:twinkle var(--d,3s) var(--delay,0s) infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(0.5)}50%{opacity:0.8;transform:scale(1.4)}}
+
+.petal{position:fixed;pointer-events:none;opacity:0;animation:fall var(--d,6s) var(--delay,0s) infinite linear;top:-40px;left:var(--x,50%);z-index:0}
+@keyframes fall{0%{opacity:0;transform:translateY(0) rotate(0deg)}10%{opacity:0.9}90%{opacity:0.6}100%{opacity:0;transform:translateY(110vh) rotate(720deg)}}
+
+.scene{position:relative;z-index:1;width:100%;max-width:900px;margin:0 auto;perspective:1800px}
+.book{display:flex;width:100%;height:auto;min-height:min(70vh,550px);max-height:min(75vh,600px);filter:drop-shadow(0 20px 40px var(--shadow))}
+.spine{width:min(28px,4vw);background:linear-gradient(180deg,#b5533d 0%,#7a2d1a 40%,#b5533d 100%);border-radius:4px 0 0 4px;flex-shrink:0;position:relative;z-index:5;box-shadow:inset -4px 0 8px rgba(0,0,0,0.3)}
+.spine::after{content:'';position:absolute;inset:12px 6px;background:linear-gradient(180deg,transparent,rgba(255,255,255,0.15),transparent);border-radius:2px}
+.pages-wrap{flex:1;position:relative;overflow:hidden;border-radius:0 6px 6px 0;background:var(--parchment)}
+
+.page{
+  position:absolute;
+  inset:0;
+  background:var(--parchment);
+  padding:clamp(16px,4vw,32px) clamp(18px,5vw,38px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:var(--spacing-sm);
+  opacity:0;
+  pointer-events:none;
+  transform-origin:left center;
+  overflow-y:auto;
+  transition:transform 0.5s cubic-bezier(0.23,1,0.32,1), opacity 0.4s ease;
+}
+
+.page.active{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateX(0) rotateY(0deg);
+}
+
+.page.prev-hidden{
+  transform:translateX(-60px) rotateY(-25deg);
+  opacity:0;
+}
+
+.page.next-hidden{
+  transform:translateX(60px) rotateY(25deg);
+  opacity:0;
+}
+
+.page.swipe-left{
+  animation:swipeOutLeft 0.45s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+
+.page.swipe-right{
+  animation:swipeOutRight 0.45s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+
+@keyframes swipeOutLeft{
+  0%{transform:translateX(0) rotateY(0deg);opacity:1}
+  100%{transform:translateX(-80px) rotateY(-30deg);opacity:0}
+}
+
+@keyframes swipeOutRight{
+  0%{transform:translateX(0) rotateY(0deg);opacity:1}
+  100%{transform:translateX(80px) rotateY(30deg);opacity:0}
+}
+
+.page.enter-from-right{
+  animation:enterFromRight 0.5s cubic-bezier(0.23,1,0.32,1) forwards;
+}
+
+.page.enter-from-left{
+  animation:enterFromLeft 0.5s cubic-bezier(0.23,1,0.32,1) forwards;
+}
+
+@keyframes enterFromRight{
+  0%{transform:translateX(80px) rotateY(25deg);opacity:0}
+  100%{transform:translateX(0) rotateY(0deg);opacity:1}
+}
+
+@keyframes enterFromLeft{
+  0%{transform:translateX(-80px) rotateY(-25deg);opacity:0}
+  100%{transform:translateX(0) rotateY(0deg);opacity:1}
+}
+
+.page::before,.page::after{
+  content:'';
+  position:absolute;
+  width:clamp(30px,8vw,44px);
+  height:clamp(30px,8vw,44px);
+  border-color:var(--gold);
+  border-style:solid;
+  opacity:0.5;
+}
+
+.page::before{top:var(--spacing-xs);left:var(--spacing-xs);border-width:2px 0 0 2px}
+.page::after{bottom:var(--spacing-xs);right:var(--spacing-xs);border-width:0 2px 2px 0}
+
+.page:nth-child(1){background:#fdf6ef}
+.page:nth-child(2){background:#fef0ec}
+.page:nth-child(3){background:#f5ead8}
+.page:nth-child(4){background:#fef0ec}
+.page:nth-child(5){background:#f8f0e3}
+.page:nth-child(6){background:#fdf6ef}
+
+.page-title{font-family:'Playfair Display',serif;font-size:var(--font-lg);color:var(--rose);text-align:center;line-height:1.3;font-style:italic}
+.page-body{font-family:'Dancing Script',cursive;font-size:var(--font-md);color:var(--dark);text-align:center;line-height:1.6;max-width:95%}
+.page-num{position:absolute;bottom:11px;left:50%;transform:translateX(-50%);font-family:'Playfair Display',serif;font-size:var(--font-xs);color:var(--gold);opacity:0.7;letter-spacing:2px}
+.cover-title{font-family:'Playfair Display',serif;font-size:var(--font-xxl);color:var(--dark);text-align:center;line-height:1.2}
+.cover-title span{color:var(--rose);font-style:italic}
+.cover-ribbon{width:min(70%,220px);height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:var(--spacing-xs) 0}
+.cover-date{font-family:'Lato',sans-serif;font-size:var(--font-sm);letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.hearts-row{display:flex;gap:var(--spacing-xs);font-size:var(--font-lg);animation:floatH 2s ease-in-out infinite alternate}
+@keyframes floatH{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+
+.slideshow{position:relative;width:min(90%,340px);flex-shrink:0}
+.slides-container{position:relative;width:100%;aspect-ratio:4/3;border:2px solid var(--gold);border-radius:8px;overflow:hidden;background:#e2c9b5;box-shadow:0 8px 20px var(--shadow)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 0.5s ease;display:flex;align-items:center;justify-content:center}
+.slide.active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide-arrow{position:absolute;top:50%;transform:translateY(-50%);width:min(32px,8vw);height:min(32px,8vw);border-radius:50%;background:rgba(253,246,239,0.85);border:1px solid var(--gold);cursor:pointer;font-size:var(--font-base);color:var(--dark);display:flex;align-items:center;justify-content:center;transition:background 0.2s;z-index:10;backdrop-filter:blur(4px)}
+.slide-arrow:hover{background:var(--rose);color:#fff}
+.slide-arrow.prev{left:6px}
+.slide-arrow.next{right:6px}
+.slide-dots{display:flex;justify-content:center;gap:var(--spacing-xs);margin-top:var(--spacing-xs)}
+.sdot{width:min(9px,2vw);height:min(9px,2vw);border-radius:50%;background:rgba(60,30,20,0.2);transition:background 0.3s,transform 0.3s;cursor:pointer}
+.sdot.active{background:var(--rose);transform:scale(1.3)}
+.slide-caption{font-size:var(--font-xs);color:var(--gold);font-family:'Playfair Display',serif;font-style:italic;text-align:center;letter-spacing:0.5px;margin-top:var(--spacing-xs)}
+
+.video-page-container{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--spacing-md);width:100%;height:100%}
+.portrait-video-frame{width:min(65%,260px);max-width:280px;aspect-ratio:9/16;border:3px solid var(--gold);border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#1a0f0f,#2a1515);box-shadow:0 12px 32px var(--shadow),0 0 0 4px rgba(201,169,110,0.2);display:flex;flex-direction:column}
+.portrait-video-frame video{width:100%;flex:1;object-fit:cover;background:#000}
+.romantic-text{text-align:center;max-width:90%}
+.romantic-text .main-moment{font-family:'Dancing Script',cursive;font-size:var(--font-md);color:var(--rose);font-weight:bold;margin-bottom:var(--spacing-xs)}
+.romantic-text .desc{font-family:'Playfair Display',serif;font-size:var(--font-sm);color:var(--dark);font-style:italic;line-height:1.5}
+
+.nav-row{display:flex;gap:clamp(12px,5vw,24px);margin-top:clamp(12px,3vh,20px);position:relative;z-index:2;flex-wrap:wrap;justify-content:center}
+.nav-btn{font-family:'Playfair Display',serif;font-size:var(--font-sm);letter-spacing:1px;padding:clamp(8px,2vw,10px) clamp(18px,5vw,28px);border:2px solid var(--gold);background:rgba(253,246,239,0.8);color:var(--dark);border-radius:40px;cursor:pointer;backdrop-filter:blur(4px);transition:all 0.2s}
+.nav-btn:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+.nav-btn:disabled{opacity:0.3;cursor:default;pointer-events:none}
+.dots{display:flex;gap:var(--spacing-xs);margin-top:var(--spacing-sm);position:relative;z-index:2;justify-content:center;flex-wrap:wrap}
+.dot{width:min(10px,2.5vw);height:min(10px,2.5vw);border-radius:50%;background:rgba(60,30,20,0.25);transition:background 0.3s,transform 0.3s;cursor:pointer}
+.dot.active{background:var(--rose);transform:scale(1.35)}
+
+.page::-webkit-scrollbar{width:4px}
+.page::-webkit-scrollbar-track{background:var(--parchment)}
+.page::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px}
+
+@media (max-width: 480px){
+  .book{min-height:min(65vh,500px)}
+  .page{padding:16px 14px}
+  .portrait-video-frame{width:min(75%,220px)}
+  .romantic-text .main-moment{font-size:0.95rem}
+  .romantic-text .desc{font-size:0.7rem}
+}
+
+img,video{max-width:100%;height:auto}
+audio{display:none}
+</style>
+</head>
+<body>
+
+<div class="sparkles" id="sparkles"></div>
+<div id="petals"></div>
+
+<div class="scene">
+  <div class="book">
+    <div class="spine"></div>
+    <div class="pages-wrap">
+
+      <div class="page active" id="page-0">
+        <div class="cover-title">Happy<br><span>Birthday</span></div>
+        <div class="cover-ribbon"></div>
+        <div class="hearts-row">🌸 💕 🌸</div>
+        <div class="page-body" style="font-size:var(--font-md)">
+          Untuk kamu, cintaku ✨<br>
+          Sebuah buku kecil yang penuh<br>rasa sayang dari hatiku.
+        </div>
+        <div class="cover-ribbon"></div>
+        <div class="cover-date">Hari Spesialmu 🎂</div>
+      </div>
+
+      <div class="page" id="page-1">
+        <div class="page-title">Kamu & Aku 📸</div>
+        <div class="slideshow">
+          <div class="slides-container">
+            <div class="slide active" id="slide-0"><img src="FOTO4.jpeg" alt="Foto 1"></div>
+            <div class="slide" id="slide-1"><img src="FOTO1.jpeg" alt="Foto 2"></div>
+            <div class="slide" id="slide-2"><img src="FOTO7.png" alt="Foto 3"></div>
+            <button class="slide-arrow prev" onclick="slideMove(-1)">‹</button>
+            <button class="slide-arrow next" onclick="slideMove(1)">›</button>
+          </div>
+          <div class="slide-dots">
+            <div class="sdot active" onclick="slideTo(0)"></div>
+            <div class="sdot" onclick="slideTo(1)"></div>
+            <div class="sdot" onclick="slideTo(2)"></div>
+          </div>
+          <div class="slide-caption" id="slideCaption">Foto 1 dari 3</div>
+        </div>
+        <div class="page-body">Setiap momen bersamamu<br>adalah kenangan yang ingin<br>aku simpan selamanya. 💞</div>
+      </div>
+
+      <div class="page" id="page-2">
+        <div class="page-title">"Untukmu, Sayangku"</div>
+        <div class="hearts-row" style="font-size:var(--font-md)">❤️ 🌹 ❤️</div>
+        <div class="page-body">
+          Di hari ulang tahunmu yang indah ini,<br>
+          aku ingin kamu tahu betapa berharganya<br>
+          kamu bagiku. Senyummu adalah alasanku<br>
+          semangat setiap harinya. 🌸<br><br>
+          Terima kasih sudah hadir<br>
+          dan mewarnai hidupku.
+        </div>
+      </div>
+
+      <div class="page" id="page-3">
+        <div class="page-title">Lagu Spesial 🎵</div>
+        <div class="hearts-row" style="font-size:var(--font-md);">🎶 💖 🎶</div>
+        <div class="page-body">
+          Lagu ini mengalun untukmu...<br>
+          Setiap irama adalah bisikan cinta<br>
+          yang menemani langkahmu di hari istimewa ini.
+        </div>
+      </div>
+
+      <div class="page" id="page-4">
+        <div class="video-page-container">
+          <div class="page-title" style="font-size:var(--font-md);">💍 Momen Terindah 💍</div>
+          <div class="portrait-video-frame">
+            <video id="videoEl" playsinline controls style="display:block; width:100%; height:100%;">
+              <source src="VIDIO1.mp4" type="video/mp4">
+              <source src="VIDIO1.mp4" type="video/quicktime">
+              Browser Anda tidak mendukung tag video.
+            </video>
+          </div>
+          <div class="romantic-text">
+            <div class="main-moment">✨ "Ya, aku mau... selamanya" ✨</div>
+            <div class="desc">
+              💍 Aku memberikan sesuatu yang sangat berarti...<br>
+              Sebuah cincin, sebagai janji bahwa kamu adalah<br>
+              orang yang paling aku sayangi dan inginkan selamanya. 💕
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-5">
+        <div class="cover-ribbon"></div>
+        <div class="page-title">Semoga Hari-Harimu<br>Selalu Indah 🌷</div>
+        <div class="cover-ribbon"></div>
+        <div class="hearts-row">💝 🎂 💝</div>
+        <div class="page-body">
+          Selamat ulang tahun, sayang.<br>
+          Semua impianmu semoga terwujud,<br>
+          dan tahu betapa dicintainya kamu. 🥰<br><br>
+          <em style="font-size:1.15em;color:var(--rose)">
+            Aku cinta kamu, kemarin, hari ini,<br>dan selamanya. ♾️
+          </em>
+        </div>
+        <div class="cover-ribbon"></div>
+        <div style="font-family:'Playfair Display', serif; font-size:var(--font-xs); color:var(--gold);">
+          — Dari yang selalu mencintaimu —
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn" id="btnPrev" onclick="changePage(-1)" disabled>← Sebelumnya</button>
+    <button class="nav-btn" id="btnNext" onclick="changePage(1)">Berikutnya →</button>
+  </div>
+  <div class="dots" id="dots"></div>
+</div>
+
+<audio id="backgroundAudio" src="lagu.mp3" loop preload="auto"></audio>
+
+<script>
+let current = 0;
+const TOTAL = 6;
+const pages = document.querySelectorAll('.page');
+const btnPrev = document.getElementById('btnPrev');
+const btnNext = document.getElementById('btnNext');
+const dotsEl = document.getElementById('dots');
+let isAnimating = false;
+
+for(let i = 0; i < TOTAL; i++){
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.onclick = () => goToPage(i);
+  dotsEl.appendChild(d);
+}
+
+function changePage(dir){
+  if(isAnimating) return;
+  goToPage(current + dir);
+}
+
+function goToPage(idx){
+  if(idx < 0 || idx >= TOTAL || idx === current || isAnimating) return;
+  isAnimating = true;
+  
+  const direction = idx > current ? 'next' : 'prev';
+  const currentPage = pages[current];
+  const nextPage = pages[idx];
+  
+  if(direction === 'next'){
+    currentPage.classList.add('swipe-left');
+    nextPage.classList.remove('prev-hidden', 'next-hidden');
+    nextPage.classList.add('enter-from-right');
+  } else {
+    currentPage.classList.add('swipe-right');
+    nextPage.classList.remove('prev-hidden', 'next-hidden');
+    nextPage.classList.add('enter-from-left');
+  }
+  
+  nextPage.classList.add('active');
+  
+  setTimeout(() => {
+    currentPage.classList.remove('active', 'swipe-left', 'swipe-right');
+    nextPage.classList.remove('enter-from-right', 'enter-from-left');
+    current = idx;
+    
+    dotsEl.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === idx);
+    });
+    
+    btnPrev.disabled = (idx === 0);
+    btnNext.disabled = (idx === TOTAL - 1);
+    
+    isAnimating = false;
+  }, 480);
+}
+
+for(let i = 0; i < TOTAL; i++){
+  if(i !== 0){
+    pages[i].classList.add('next-hidden');
+  }
+}
+
+let curSlide = 0;
+const SLIDE_TOTAL = 3;
+const captions = ['Foto 1 dari 3', 'Foto 2 dari 3', 'Foto 3 dari 3'];
+
+function slideTo(idx){
+  const prevSlide = document.getElementById('slide-' + curSlide);
+  const prevDot = document.querySelectorAll('.sdot')[curSlide];
+  if(prevSlide) prevSlide.classList.remove('active');
+  if(prevDot) prevDot.classList.remove('active');
+  
+  curSlide = ((idx % SLIDE_TOTAL) + SLIDE_TOTAL) % SLIDE_TOTAL;
+  
+  const newSlide = document.getElementById('slide-' + curSlide);
+  const newDot = document.querySelectorAll('.sdot')[curSlide];
+  if(newSlide) newSlide.classList.add('active');
+  if(newDot) newDot.classList.add('active');
+  
+  const captionEl = document.getElementById('slideCaption');
+  if(captionEl) captionEl.textContent = captions[curSlide];
+}
+
+function slideMove(dir){
+  slideTo(curSlide + dir);
+}
+
+let slideInterval = setInterval(() => slideMove(1), 4000);
+const slideshowContainer = document.querySelector('.slides-container');
+if(slideshowContainer){
+  slideshowContainer.addEventListener('mouseenter', () => clearInterval(slideInterval));
+  slideshowContainer.addEventListener('mouseleave', () => {
+    slideInterval = setInterval(() => slideMove(1), 4000);
+  });
+}
+
+const bgAudio = document.getElementById('backgroundAudio');
+let musicStarted = false;
+
+function startBackgroundMusic(){
+  if(musicStarted) return;
+  bgAudio.play().then(() => {
+    musicStarted = true;
+  }).catch(() => {
+    document.body.addEventListener('click', startBackgroundMusic, { once: true });
+  });
+}
+startBackgroundMusic();
+
+const videoEl = document.getElementById('videoEl');
+if(videoEl){
+  videoEl.addEventListener('error', function(){
+    console.log('Video tidak dapat dimuat');
+  });
+  videoEl.addEventListener('loadeddata', () => {
+    videoEl.play().catch(() => {});
+  });
+}
+
+const sparklesEl = document.getElementById('sparkles');
+for(let i = 0; i < 60; i++){
+  const s = document.createElement('div');
+  s.className = 'sparkle';
+  s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;--d:${2 + Math.random() * 4}s;--delay:${Math.random() * 4}s`;
+  sparklesEl.appendChild(s);
+}
+
+const petalsEl = document.getElementById('petals');
+const petalTypes = ['🌸', '🌺', '🌹', '💮', '🌼'];
+petalTypes.forEach(type => {
+  for(let i = 0; i < 4; i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = type;
+    p.style.cssText = `--x:${Math.random() * 100}vw;--d:${5 + Math.random() * 6}s;--delay:${Math.random() * 8}s;font-size:${0.85 + Math.random() * 0.8}rem;`;
+    petalsEl.appendChild(p);
+  }
+});
+
+btnPrev.disabled = true;
+
+document.querySelectorAll('.slide img').forEach(img => {
+  img.addEventListener('error', function(){
+    this.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Crect width="100" height="100" fill="%23f0c0b8"/%3E%3Ctext x="50" y="50" dominant-baseline="middle" text-anchor="middle" fill="%23c9605a" font-size="12"%3EFoto%3C/text%3E%3C/svg%3E';
+    this.alt = 'Foto tidak tersedia';
+  });
+});
+</script>
+</body>
+</html>
